@@ -1,0 +1,26 @@
+services:
+  fast-api:
+    image: ghcr.io/darkmatterproduction/nobigo-admin-backend:latest
+    ports:
+      - "8098-8099:8000"
+    env_file:
+      - ./.env
+    environment:
+      # Change DB_HOST to the IP address of your new Postgres VM
+      - DB_HOST=34.84.86.115
+      - DB_PORT=5432
+    restart: always
+    networks:
+      - nobigo-admin-api
+    # Remove depends_on: - postgres since it's no longer local
+
+  adminer:
+    image: adminer:latest
+    ports:
+      - "8083:8080"
+    networks:
+      - nobigo-admin-api
+
+networks:
+  nobigo-admin-api:
+    driver: bridge

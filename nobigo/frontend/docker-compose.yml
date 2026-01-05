@@ -1,0 +1,15 @@
+services:
+  # Frontend React/Vite Service
+  frontend:
+    image: ghcr.io/darkmatterproduction/nobigo-admin-frontend:latest
+    ports:
+      - "5173:80"
+    # Removed local volumes to use the files bundled inside the GHCR image
+    environment:
+      - NODE_ENV=production
+    networks:
+      - nobigo-admin-frontend
+
+networks:
+  nobigo-admin-frontend:
+    driver: bridge
